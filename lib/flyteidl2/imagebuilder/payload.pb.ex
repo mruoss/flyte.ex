@@ -9,6 +9,7 @@ defmodule Flyteidl2.Imagebuilder.GetImageRequest do
   field :id, 1, type: Flyteidl2.Imagebuilder.ImageIdentifier, deprecated: false
   field :organization, 2, type: :string, deprecated: true
   field :project_id, 3, type: Flyteidl2.Common.ProjectIdentifier, json_name: "projectId"
+  field :queue, 4, type: :string
 end
 
 defmodule Flyteidl2.Imagebuilder.GetImageResponse do

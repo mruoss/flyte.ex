@@ -135,6 +135,9 @@ defmodule Flyteidl2.Task.ArtifactTrigger do
     type: Flyteidl2.Task.ArtifactTrigger.PartitionInputArgsEntry,
     json_name: "partitionInputArgs",
     map: true
+
+  field :project, 6, type: :string
+  field :domain, 7, type: :string
 end
 
 defmodule Flyteidl2.Task.TriggerAutomationSpec do
