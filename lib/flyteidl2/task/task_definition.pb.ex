@@ -188,6 +188,7 @@ defmodule Flyteidl2.Task.TaskSpec do
   field :short_name, 3, type: :string, json_name: "shortName", deprecated: false
   field :environment, 4, type: Flyteidl2.Task.Environment
   field :documentation, 5, type: Flyteidl2.Task.DocumentationEntity
+  field :cluster_pool, 6, type: :string, json_name: "clusterPool"
 end
 
 defmodule Flyteidl2.Task.TraceSpec do

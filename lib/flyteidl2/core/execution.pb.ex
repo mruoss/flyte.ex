@@ -75,6 +75,19 @@ defmodule Flyteidl2.Core.ExecutionError.ErrorKind do
   field :SYSTEM, 2
 end
 
+defmodule Flyteidl2.Core.ExecutionError.Category do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "flyteidl2.core.ExecutionError.Category",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :CATEGORY_UNSPECIFIED, 0
+  field :CATEGORY_COMPUTE_RESOURCE, 1
+end
+
 defmodule Flyteidl2.Core.GpuFault.Kind do
   @moduledoc false
 
@@ -203,6 +216,7 @@ defmodule Flyteidl2.Core.ExecutionError do
   field :worker, 6, type: :string
   field :recoverability, 7, type: Flyteidl2.Core.ContainerError.Kind, enum: true
   field :gpu_fault, 8, type: Flyteidl2.Core.GpuFault, json_name: "gpuFault"
+  field :category, 9, type: Flyteidl2.Core.ExecutionError.Category, enum: true
 end
 
 defmodule Flyteidl2.Core.GpuFault do

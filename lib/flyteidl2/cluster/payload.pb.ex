@@ -20,6 +20,8 @@ defmodule Flyteidl2.Cluster.SelectClusterRequest.Operation do
   field :OPERATION_GET_IMAGE, 10
   field :OPERATION_TRACKED_RUN_DATA, 11
   field :OPERATION_GET_CLUSTER_CONFIG, 12
+  field :OPERATION_SANDBOX_SESSION, 13
+  field :OPERATION_GET_STORAGE_CREDENTIALS, 14
 end
 
 defmodule Flyteidl2.Cluster.SelectClusterRequest do
