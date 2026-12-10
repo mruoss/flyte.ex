@@ -243,13 +243,14 @@ defmodule Flyteidl2.Workflow.ActionMetadata do
   field :action_type, 10, type: Flyteidl2.Workflow.ActionType, json_name: "actionType", enum: true
   field :trigger_id, 11, type: Flyteidl2.Common.TriggerIdentifier, json_name: "triggerId"
   field :environment_name, 12, type: :string, json_name: "environmentName"
-  field :funtion_name, 13, type: :string, json_name: "funtionName"
+  field :funtion_name, 13, type: :string, json_name: "funtionName", deprecated: true
   field :trigger_name, 14, type: :string, json_name: "triggerName"
   field :trigger_type, 15, type: Flyteidl2.Task.TriggerAutomationSpec, json_name: "triggerType"
   field :source, 16, type: Flyteidl2.Workflow.RunSource, enum: true
   field :relation, 17, type: Flyteidl2.Common.Relation
   field :recovered_from, 18, type: Flyteidl2.Common.ActionIdentifier, json_name: "recoveredFrom"
   field :override_applied, 19, type: :bool, json_name: "overrideApplied"
+  field :function_name, 20, type: :string, json_name: "functionName"
 end
 
 defmodule Flyteidl2.Workflow.ActionStatus do

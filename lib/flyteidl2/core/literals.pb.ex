@@ -336,6 +336,19 @@ defmodule Flyteidl2.Core.RetryStrategy do
 
   field :retries, 5, type: :uint32
   field :backoff, 6, type: Flyteidl2.Core.Backoff
+  field :on_system_error, 7, type: Flyteidl2.Core.RetryPolicy, json_name: "onSystemError"
+end
+
+defmodule Flyteidl2.Core.RetryPolicy do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.core.RetryPolicy",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :retries, 1, type: :uint32
+  field :backoff, 2, type: Flyteidl2.Core.Backoff
 end
 
 defmodule Flyteidl2.Core.TimeoutStrategy do

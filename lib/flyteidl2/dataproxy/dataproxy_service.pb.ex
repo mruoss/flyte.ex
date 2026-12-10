@@ -12,6 +12,252 @@ defmodule Flyteidl2.Dataproxy.ArtifactType do
   field :ARTIFACT_TYPE_CODE_BUNDLE, 2
 end
 
+defmodule Flyteidl2.Dataproxy.CredentialAccess do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "flyteidl2.dataproxy.CredentialAccess",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :CREDENTIAL_ACCESS_UNSPECIFIED, 0
+  field :CREDENTIAL_ACCESS_READ, 1
+  field :CREDENTIAL_ACCESS_READ_WRITE, 2
+end
+
+defmodule Flyteidl2.Dataproxy.ProjectDataArea do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.ProjectDataArea",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+end
+
+defmodule Flyteidl2.Dataproxy.MetadataStore do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.MetadataStore",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :run_name, 1, type: :string, json_name: "runName", deprecated: false
+  field :action_name, 2, type: :string, json_name: "actionName", deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.VolumeData do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.VolumeData",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  oneof :identity, 0
+
+  field :action_output, 1,
+    type: Flyteidl2.Dataproxy.ActionOutput,
+    json_name: "actionOutput",
+    oneof: 0
+
+  field :artifact_version, 2,
+    type: Flyteidl2.Dataproxy.ArtifactVersion,
+    json_name: "artifactVersion",
+    oneof: 0
+end
+
+defmodule Flyteidl2.Dataproxy.ActionOutput do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.ActionOutput",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :run_name, 1, type: :string, json_name: "runName", deprecated: false
+  field :action_name, 2, type: :string, json_name: "actionName", deprecated: false
+  field :output_name, 3, type: :string, json_name: "outputName", deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.ArtifactVersion do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.ArtifactVersion",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :name, 1, type: :string, deprecated: false
+  field :version, 2, type: :string, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.GetStorageCredentialsRequest do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.GetStorageCredentialsRequest",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  oneof :target, 0
+
+  oneof :resource, 1
+
+  field :scope, 1, type: Flyteidl2.Common.ProjectIdentifier, oneof: 0
+  field :organization, 2, type: Flyteidl2.Common.OrgIdentifier, oneof: 0
+
+  field :project_data, 3,
+    type: Flyteidl2.Dataproxy.ProjectDataArea,
+    json_name: "projectData",
+    oneof: 1
+
+  field :volume, 4, type: Flyteidl2.Dataproxy.VolumeData, oneof: 1
+
+  field :metadata_store, 5,
+    type: Flyteidl2.Dataproxy.MetadataStore,
+    json_name: "metadataStore",
+    oneof: 1
+
+  field :access, 6, type: Flyteidl2.Dataproxy.CredentialAccess, enum: true, deprecated: false
+  field :subpaths, 7, repeated: true, type: :string, deprecated: false
+  field :duration, 8, type: Google.Protobuf.Duration, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.GetStorageCredentialsResponse do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.GetStorageCredentialsResponse",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :grants, 1, repeated: true, type: Flyteidl2.Dataproxy.StorageGrant
+end
+
+defmodule Flyteidl2.Dataproxy.StorageGrant do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.StorageGrant",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  oneof :credentials, 0
+
+  field :bucket_uri, 1, type: :string, json_name: "bucketUri"
+  field :prefixes, 2, repeated: true, type: :string
+  field :access, 3, type: Flyteidl2.Dataproxy.CredentialAccess, enum: true
+  field :expiration, 4, type: Google.Protobuf.Timestamp
+  field :store_enforced, 5, type: :bool, json_name: "storeEnforced"
+  field :aws, 10, type: Flyteidl2.Dataproxy.AwsCredentials, oneof: 0
+  field :gcp, 11, type: Flyteidl2.Dataproxy.GcpAccessToken, oneof: 0
+  field :azure_sas, 12, type: Flyteidl2.Dataproxy.AzureSas, json_name: "azureSas", oneof: 0
+
+  field :azure_token, 13,
+    type: Flyteidl2.Dataproxy.AzureAccessToken,
+    json_name: "azureToken",
+    oneof: 0
+end
+
+defmodule Flyteidl2.Dataproxy.AwsCredentials do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.AwsCredentials",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :access_key_id, 1, type: :string, json_name: "accessKeyId"
+  field :secret_access_key, 2, type: :string, json_name: "secretAccessKey", deprecated: false
+  field :session_token, 3, type: :string, json_name: "sessionToken", deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.GcpAccessToken do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.GcpAccessToken",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :token, 1, type: :string, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.AzureSas do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.AzureSas",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :query, 1, type: :string, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.AzureAccessToken do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.AzureAccessToken",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :token, 1, type: :string, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.GetRegistryCredentialsRequest do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.GetRegistryCredentialsRequest",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :scope, 1, type: Flyteidl2.Common.ProjectIdentifier, deprecated: false
+  field :registry, 2, type: Flyteidl2.Dataproxy.ImageRegistry, deprecated: false
+  field :access, 3, type: Flyteidl2.Dataproxy.CredentialAccess, enum: true, deprecated: false
+  field :duration, 4, type: Google.Protobuf.Duration, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.ImageRegistry do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.ImageRegistry",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :host, 1, type: :string, deprecated: false
+  field :repository, 2, type: :string, deprecated: false
+end
+
+defmodule Flyteidl2.Dataproxy.GetRegistryCredentialsResponse do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.GetRegistryCredentialsResponse",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :login, 1, type: Flyteidl2.Dataproxy.RegistryLogin
+  field :expiration, 2, type: Google.Protobuf.Timestamp
+end
+
+defmodule Flyteidl2.Dataproxy.RegistryLogin do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.dataproxy.RegistryLogin",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :host, 1, type: :string
+  field :username, 2, type: :string
+  field :password, 3, type: :string, deprecated: false
+end
+
 defmodule Flyteidl2.Dataproxy.CreateUploadLocationRequest do
   @moduledoc false
 
@@ -252,6 +498,14 @@ defmodule Flyteidl2.Dataproxy.DataProxyService.Service do
       Flyteidl2.Dataproxy.GetActionDataResponse
 
   rpc :TailLogs, Flyteidl2.Dataproxy.TailLogsRequest, stream(Flyteidl2.Dataproxy.TailLogsResponse)
+
+  rpc :GetStorageCredentials,
+      Flyteidl2.Dataproxy.GetStorageCredentialsRequest,
+      Flyteidl2.Dataproxy.GetStorageCredentialsResponse
+
+  rpc :GetRegistryCredentials,
+      Flyteidl2.Dataproxy.GetRegistryCredentialsRequest,
+      Flyteidl2.Dataproxy.GetRegistryCredentialsResponse
 end
 
 defmodule Flyteidl2.Dataproxy.DataProxyService.Stub do

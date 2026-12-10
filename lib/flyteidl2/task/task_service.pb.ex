@@ -9,6 +9,7 @@ defmodule Flyteidl2.Task.DeployTaskRequest do
   field :task_id, 1, type: Flyteidl2.Task.TaskIdentifier, json_name: "taskId", deprecated: false
   field :spec, 2, type: Flyteidl2.Task.TaskSpec, deprecated: false
   field :triggers, 3, repeated: true, type: Flyteidl2.Task.TaskTrigger
+  field :queue, 4, type: :string
 end
 
 defmodule Flyteidl2.Task.DeployTaskResponse do
