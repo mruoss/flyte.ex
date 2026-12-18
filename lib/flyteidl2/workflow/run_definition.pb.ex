@@ -27,6 +27,20 @@ defmodule Flyteidl2.Workflow.ActionType do
   field :ACTION_TYPE_CONDITION, 3
 end
 
+defmodule Flyteidl2.Workflow.RetryBudget do
+  @moduledoc false
+
+  use Protobuf,
+    enum: true,
+    full_name: "flyteidl2.workflow.RetryBudget",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :RETRY_BUDGET_UNSPECIFIED, 0
+  field :RETRY_BUDGET_USER, 1
+  field :RETRY_BUDGET_SYSTEM, 2
+end
+
 defmodule Flyteidl2.Workflow.RunSource do
   @moduledoc false
 
@@ -276,6 +290,19 @@ defmodule Flyteidl2.Workflow.ActionStatus do
   field :worker_assigned_at, 9, type: Google.Protobuf.Timestamp, json_name: "workerAssignedAt"
 end
 
+defmodule Flyteidl2.Workflow.AttemptRetryBudget do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.workflow.AttemptRetryBudget",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :budget, 1, type: Flyteidl2.Workflow.RetryBudget, enum: true
+  field :failure_number, 2, type: :uint32, json_name: "failureNumber"
+  field :max_retries, 3, type: :uint32, json_name: "maxRetries"
+end
+
 defmodule Flyteidl2.Workflow.Action do
   @moduledoc false
 
@@ -332,6 +359,7 @@ defmodule Flyteidl2.Workflow.ErrorInfo do
   field :kind, 2, type: Flyteidl2.Workflow.ErrorInfo.Kind, enum: true
   field :code, 3, type: :string
   field :gpu_fault, 4, type: Flyteidl2.Core.GpuFault, json_name: "gpuFault"
+  field :category, 5, type: Flyteidl2.Core.ExecutionError.Category, enum: true
 end
 
 defmodule Flyteidl2.Workflow.AbortInfo do
@@ -422,6 +450,11 @@ defmodule Flyteidl2.Workflow.ActionAttempt do
   field :cluster, 12, type: :string
   field :log_context, 13, type: Flyteidl2.Core.LogContext, json_name: "logContext"
   field :cache_metadata, 14, type: Flyteidl2.Common.CacheMetadata, json_name: "cacheMetadata"
+
+  field :retry_budget, 15,
+    proto3_optional: true,
+    type: Flyteidl2.Workflow.AttemptRetryBudget,
+    json_name: "retryBudget"
 end
 
 defmodule Flyteidl2.Workflow.ClusterEvent do

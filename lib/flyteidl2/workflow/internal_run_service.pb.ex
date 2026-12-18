@@ -193,6 +193,40 @@ defmodule Flyteidl2.Workflow.RecordActionEventStreamResponse do
   field :nonce, 2, type: :int64
 end
 
+defmodule Flyteidl2.Workflow.LookupActionRequest do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.workflow.LookupActionRequest",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :action_id, 1,
+    type: Flyteidl2.Common.ActionIdentifier,
+    json_name: "actionId",
+    deprecated: false
+end
+
+defmodule Flyteidl2.Workflow.LookupActionResponse do
+  @moduledoc false
+
+  use Protobuf,
+    full_name: "flyteidl2.workflow.LookupActionResponse",
+    protoc_gen_elixir_version: "0.17.1",
+    syntax: :proto3
+
+  field :phase, 2, type: Flyteidl2.Common.ActionPhase, enum: true
+  field :attempts, 3, type: :uint32
+
+  field :cache_status, 4,
+    type: Flyteidl2.Core.CatalogCacheStatus,
+    json_name: "cacheStatus",
+    enum: true
+
+  field :output_uri, 5, type: :string, json_name: "outputUri"
+  field :output, 6, proto3_optional: true, type: Flyteidl2.Core.Literal
+end
+
 defmodule Flyteidl2.Workflow.InternalRunService.Service do
   @moduledoc false
 
@@ -223,6 +257,10 @@ defmodule Flyteidl2.Workflow.InternalRunService.Service do
   rpc :RecordActionEventStream,
       stream(Flyteidl2.Workflow.RecordActionEventStreamRequest),
       stream(Flyteidl2.Workflow.RecordActionEventStreamResponse)
+
+  rpc :LookupAction,
+      Flyteidl2.Workflow.LookupActionRequest,
+      Flyteidl2.Workflow.LookupActionResponse
 end
 
 defmodule Flyteidl2.Workflow.InternalRunService.Stub do
